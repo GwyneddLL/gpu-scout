@@ -1,0 +1,238 @@
+{
+  "simulation": true,
+  "sizing": {
+    "tier": "token_endpoint_or_container",
+    "minimum_vram_gib": 5.086,
+    "recommended_vram_gib": 6.4,
+    "weight_memory_gib": 3.586,
+    "kv_cache_gib": 0.5,
+    "runtime_minutes": 10.0,
+    "confidence": "analytical",
+    "assumptions": [
+      "GiB means 2^30 bytes; transfer GB means 10^9 bytes.",
+      "KV cache is FP16; supplied layer/head dimensions must match the model.",
+      "Quantized weights include a heuristic 10% metadata overhead."
+    ],
+    "warnings": [
+      "Runtime is a supplied reference estimate, not a hardware benchmark.",
+      "VRAM depends on kernels, fragmentation and workload; validate with a representative run."
+    ]
+  },
+  "market": {
+    "offers": [
+      {
+        "offer": {
+          "provider": "mock",
+          "offer_id": "fast-4090",
+          "gpu_name": "RTX 4090",
+          "vram_gib": 24.0,
+          "gpu_count": 1,
+          "region": "eu-gb",
+          "reliability": 0.99,
+          "compliance": [],
+          "hourly_rate_usd": "1.60",
+          "download_mbps": 2000.0,
+          "upload_mbps": 1000.0,
+          "startup_seconds": 30.0,
+          "runtime_factor": 1.0,
+          "billing_quantum_seconds": 1,
+          "minimum_bill_seconds": 1,
+          "ingress_usd_per_gb": "0",
+          "egress_usd_per_gb": "0",
+          "fixed_fee_usd": "0",
+          "termination_grace_seconds": 60,
+          "supports_enforced_deadline": true,
+          "bounded_billing": true,
+          "simulation": true,
+          "observed_at": "2026-11-29T20:08:39.070865Z"
+        },
+        "compute_seconds": 600.0,
+        "cold_start_seconds": 210.0,
+        "output_transfer_seconds": 0.008,
+        "billable_seconds": 811,
+        "compute_usd": "0.360445",
+        "transfer_usd": "0.000000",
+        "total_job_usd": "0.360445",
+        "warnings": [
+          "Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.",
+          "Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter."
+        ]
+      },
+      {
+        "offer": {
+          "provider": "mock",
+          "offer_id": "a100-80",
+          "gpu_name": "A100",
+          "vram_gib": 80.0,
+          "gpu_count": 1,
+          "region": "eu-gb",
+          "reliability": 0.99,
+          "compliance": [],
+          "hourly_rate_usd": "2.80",
+          "download_mbps": 2000.0,
+          "upload_mbps": 1000.0,
+          "startup_seconds": 30.0,
+          "runtime_factor": 0.65,
+          "billing_quantum_seconds": 1,
+          "minimum_bill_seconds": 1,
+          "ingress_usd_per_gb": "0",
+          "egress_usd_per_gb": "0",
+          "fixed_fee_usd": "0",
+          "termination_grace_seconds": 60,
+          "supports_enforced_deadline": true,
+          "bounded_billing": true,
+          "simulation": true,
+          "observed_at": "2026-11-29T20:08:39.070865Z"
+        },
+        "compute_seconds": 390.0,
+        "cold_start_seconds": 210.0,
+        "output_transfer_seconds": 0.008,
+        "billable_seconds": 601,
+        "compute_usd": "0.467445",
+        "transfer_usd": "0.000000",
+        "total_job_usd": "0.467445",
+        "warnings": [
+          "Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.",
+          "Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter."
+        ]
+      },
+      {
+        "offer": {
+          "provider": "mock",
+          "offer_id": "slow-4090",
+          "gpu_name": "RTX 4090",
+          "vram_gib": 24.0,
+          "gpu_count": 1,
+          "region": "eu-gb",
+          "reliability": 0.99,
+          "compliance": [],
+          "hourly_rate_usd": "1.00",
+          "download_mbps": 50.0,
+          "upload_mbps": 1000.0,
+          "startup_seconds": 30.0,
+          "runtime_factor": 1.0,
+          "billing_quantum_seconds": 1,
+          "minimum_bill_seconds": 1,
+          "ingress_usd_per_gb": "0",
+          "egress_usd_per_gb": "0",
+          "fixed_fee_usd": "0",
+          "termination_grace_seconds": 60,
+          "supports_enforced_deadline": true,
+          "bounded_billing": true,
+          "simulation": true,
+          "observed_at": "2026-11-29T20:08:39.070865Z"
+        },
+        "compute_seconds": 600.0,
+        "cold_start_seconds": 7230.0,
+        "output_transfer_seconds": 0.008,
+        "billable_seconds": 7831,
+        "compute_usd": "2.175278",
+        "transfer_usd": "0.000000",
+        "total_job_usd": "2.175278",
+        "warnings": [
+          "Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.",
+          "Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter."
+        ]
+      }
+    ],
+    "unavailable_providers": [],
+    "simulation": true
+  },
+  "quote": {
+    "quote_id": "379caf87246747d0a90289ecd1cdfb53",
+    "cost": {
+      "offer": {
+        "provider": "mock",
+        "offer_id": "fast-4090",
+        "gpu_name": "RTX 4090",
+        "vram_gib": 24.0,
+        "gpu_count": 1,
+        "region": "eu-gb",
+        "reliability": 0.99,
+        "compliance": [],
+        "hourly_rate_usd": "1.60",
+        "download_mbps": 2000.0,
+        "upload_mbps": 1000.0,
+        "startup_seconds": 30.0,
+        "runtime_factor": 1.0,
+        "billing_quantum_seconds": 1,
+        "minimum_bill_seconds": 1,
+        "ingress_usd_per_gb": "0",
+        "egress_usd_per_gb": "0",
+        "fixed_fee_usd": "0",
+        "termination_grace_seconds": 60,
+        "supports_enforced_deadline": true,
+        "bounded_billing": true,
+        "simulation": true,
+        "observed_at": "2026-11-29T20:08:39.131863Z"
+      },
+      "compute_seconds": 600.0,
+      "cold_start_seconds": 210.0,
+      "output_transfer_seconds": 0.008,
+      "billable_seconds": 811,
+      "compute_usd": "0.360445",
+      "transfer_usd": "0.000000",
+      "total_job_usd": "0.360445",
+      "warnings": [
+        "Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.",
+        "Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter."
+      ]
+    },
+    "workload": {
+      "kind": "llm_inference",
+      "parameters_billion": 7.0,
+      "quantization": "int4",
+      "context_length": 4096,
+      "batch_size": 1,
+      "layers": 32,
+      "kv_heads": 8,
+      "head_dimension": 128,
+      "measured_peak_vram_gib": null,
+      "reference_runtime_minutes": 10.0,
+      "checkpoint_gb": 40.0,
+      "image_gb": 5.0,
+      "output_gb": 0.001
+    },
+    "ttl_minutes": 30,
+    "max_spend_usd": "2.00",
+    "reserved_usd": "0.826667",
+    "expires_at": "2026-11-29T20:13:39.131863Z",
+    "approval_required": false
+  },
+  "execution": {
+    "lease_id": "ba712ad78af148d5bb8916398bc1fcec",
+    "exit_code": 0,
+    "stdout": "SIMULATION: no command executed; argv accepted by mock adapter.",
+    "stderr": "",
+    "truncated": false,
+    "simulation": true
+  },
+  "artifact": {
+    "lease_id": "ba712ad78af148d5bb8916398bc1fcec",
+    "bytes_transferred": 62,
+    "sha256": "7388793a7905e75b89a44f48d0b9982d2ddc01a36f3a382022701473fdfc3849",
+    "simulation": true
+  },
+  "ledger": {
+    "leases": [
+      {
+        "lease_id": "ba712ad78af148d5bb8916398bc1fcec",
+        "quote_id": "379caf87246747d0a90289ecd1cdfb53",
+        "idempotency_key": "demo",
+        "provider": "mock",
+        "provider_resource_id": "mock-ba712ad78af148d5bb8916398bc1fcec",
+        "state": "terminated",
+        "created_at": "2026-11-29T20:08:39.188866Z",
+        "deadline": "2026-11-29T20:38:39.188866Z",
+        "reserved_usd": "0.826667",
+        "max_spend_usd": "2.00",
+        "hourly_rate_usd": "1.60",
+        "simulation": true,
+        "termination_reason": "user_requested"
+      }
+    ],
+    "total_committed_usd": "0.826667",
+    "commitment_limit_usd": "10.00"
+  },
+  "actual_spend_usd": "0.00"
+}

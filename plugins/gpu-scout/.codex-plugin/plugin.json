@@ -1,0 +1,15 @@
+{
+  "name": "gpu-scout",
+  "version": "0.1.0",
+  "description": "Size GPU workloads, compare job costs, and run bounded GPU leases.",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "GPU Scout",
+    "shortDescription": "Find the right GPU or token endpoint for a job",
+    "longDescription": "Compare total job costs and manage time-boxed GPU workloads from Codex.",
+    "category": "Developer Tools",
+    "defaultPrompt": ["Estimate the GPU and total job cost for this project."]
+  }
+}

@@ -1,0 +1,12 @@
+# Point GPU_SCOUT_DOCKER_PROFILE to a completed copy of this file.
+# The context must target an already provisioned NVIDIA Linux Docker host.
+context = "scout-gpu"
+gpu_name = "RTX 4090"
+vram_gib = 24.0
+device = 0
+region = "private"
+workspace_gib = 8
+memory_gib = 16
+cpus = 4
+cuda_image = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+# blender_image = "sha256:0000000000000000000000000000000000000000000000000000000000000000"

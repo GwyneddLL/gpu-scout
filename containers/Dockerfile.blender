@@ -1,0 +1,18 @@
+# Supply a trusted NVIDIA CUDA Ubuntu base pinned by digest and a verified official Blender archive.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG BLENDER_SHA256
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 coreutils xz-utils \
+        libx11-6 libxfixes3 libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libglib2.0-0 \
+        libgomp1 libxxf86vm1 libxext6 libxrandr2 libxcursor1 libxinerama1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY blender.tar.xz /opt/blender.tar.xz
+RUN test -n "$BLENDER_SHA256" \
+    && echo "$BLENDER_SHA256  /opt/blender.tar.xz" | sha256sum -c - \
+    && mkdir -p /opt/blender \
+    && tar -xJf /opt/blender.tar.xz -C /opt/blender --strip-components=1 \
+    && rm /opt/blender.tar.xz \
+    && ln -s /opt/blender/blender /usr/local/bin/blender
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
+WORKDIR /workspace

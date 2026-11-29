@@ -1,0 +1,16 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+dist/
+/submission/
+*.egg-info/
+.env
+*.sqlite3*
+.gpu-scout/
+containers/blender.tar.xz

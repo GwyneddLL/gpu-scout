@@ -1,0 +1,7 @@
+# Supply a trusted NVIDIA CUDA Ubuntu base pinned by digest at build time.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 coreutils \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace

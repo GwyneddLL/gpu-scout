@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GPU Scout · Offline judge demo</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; color: #eef7f5;
+          background: #101918; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(68rem, calc(100% - 2rem)); margin: auto; padding: 2.75rem 0 3rem; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: .95; letter-spacing: -.075em;
+       margin-bottom: .8rem; }
+  h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+  h3 { font-size: 1.03rem; margin-bottom: .3rem; }
+  p { margin-bottom: 1rem; }
+  .tagline { color: #b6cfca; font-size: 1.12rem; max-width: 46rem; }
+  .tag { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 700;
+         color: #95ebcb; margin-bottom: 1.15rem; }
+  .metrics, .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .metrics { margin: 1.45rem 0; }
+  .metric, .card, .market, details { border-radius: .75rem; border: 1px solid #36504b;
+                                   background: #172522; }
+  .metric, .card, .market { padding: 1rem; }
+  .metric strong { display: block; color: #a4f5d5; font-size: clamp(1.4rem, 4vw, 2rem); }
+  small, .muted { color: #afc8c2; }
+  .market { margin-bottom: .8rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; text-align: left; min-width: 32rem; }
+  th, td { padding: .53rem .5rem; border-bottom: 1px solid #36504b; }
+  tbody tr:first-child { background: #233a32; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th small { display: block; font-weight: 400; }
+  meter { width: min(7vw, 5rem); height: 1rem; margin-right: .25rem; vertical-align: middle; }
+  .card p { margin-bottom: 0; }
+  .code { font-family: ui-monospace, monospace; }
+  details { margin-top: .8rem; }
+  summary { cursor: pointer; padding: .75rem 1rem; font-weight: 650; }
+  summary:focus-visible { outline: 2px solid #a4f5d5; outline-offset: 2px; }
+  pre { margin: 0 1rem 1rem; padding: .85rem; overflow: auto; max-height: 24rem;
+        background: #101918; border-radius: .4rem; }
+  footer { margin-top: 1.1rem; }
+  @media (max-width: 660px) {
+    main { padding-top: 1.65rem; }
+    .cards { grid-template-columns: 1fr; }
+    .metrics { gap: .42rem; }
+    .metric { padding: .58rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="tag">Codex MCP broker · Recorded mock run</p>
+    <h1>GPU Scout</h1>
+    <p class="tagline">Find a GPU that fits the job, cap its cost, and recover the lease if it expires.</p>
+  </header>
+  <div class="metrics">
+    <div class="metric"><strong>6.4 GiB</strong><small>Recommended VRAM</small></div>
+    <div class="metric"><strong>$0.36</strong><small>Lowest estimated job cost</small></div>
+    <div class="metric"><strong>$0.00</strong><small>Actual spend in this run</small></div>
+  </div>
+  <section class="market" aria-labelledby="market">
+    <h2 id="market">Which GPU costs less for this job?</h2>
+    <p class="muted">7B INT4 model · 40 GB checkpoint · 10 min reference compute</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">GPU</th><th scope="col">Per hour</th><th scope="col">Download</th>
+          <th scope="col">Cold start</th><th scope="col">Total job</th></tr></thead>
+        <tbody><tr><th scope="row">RTX 4090<small>fast-4090</small></th><td>$1.60</td><td>2,000 Mbps</td><td>3m 30s</td><td><meter min="0" max="100" value="16.6" aria-label="Relative cost">16.6%</meter> $0.36</td></tr>
+<tr><th scope="row">A100<small>a100-80</small></th><td>$2.80</td><td>2,000 Mbps</td><td>3m 30s</td><td><meter min="0" max="100" value="21.5" aria-label="Relative cost">21.5%</meter> $0.47</td></tr>
+<tr><th scope="row">RTX 4090<small>slow-4090</small></th><td>$1.00</td><td>50 Mbps</td><td>120m 30s</td><td><meter min="0" max="100" value="100.0" aria-label="Relative cost">100.0%</meter> $2.18</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="cards">
+    <section class="card">
+      <h3>Spend cap</h3>
+      <p>A $0.10 cap was rejected with 0 GPUs created. The $2.00 cap covered
+         the $0.83 reservation for a 30-minute lease.</p>
+    </section>
+    <section class="card">
+      <h3>Execution and artifact</h3>
+      <p>Same lease ID on retry. The mock job returned a 62-byte SHA-256 verified artifact.
+         The lease ended <strong>terminated</strong>.</p>
+    </section>
+    <section class="card">
+      <h3>TTL recovery</h3>
+      <p>A fresh broker reopened the ledger with its test clock past the deadline.
+         The reaper terminated 1 expired lease.</p>
+    </section>
+  </div>
+  <details>
+    <summary>Inspect the recorded run JSON</summary>
+    <pre>{
+  &quot;simulation&quot;: true,
+  &quot;sizing&quot;: {
+    &quot;tier&quot;: &quot;token_endpoint_or_container&quot;,
+    &quot;minimum_vram_gib&quot;: 5.086,
+    &quot;recommended_vram_gib&quot;: 6.4,
+    &quot;weight_memory_gib&quot;: 3.586,
+    &quot;kv_cache_gib&quot;: 0.5,
+    &quot;runtime_minutes&quot;: 10.0,
+    &quot;confidence&quot;: &quot;analytical&quot;,
+    &quot;assumptions&quot;: [
+      &quot;GiB means 2^30 bytes; transfer GB means 10^9 bytes.&quot;,
+      &quot;KV cache is FP16; supplied layer/head dimensions must match the model.&quot;,
+      &quot;Quantized weights include a heuristic 10% metadata overhead.&quot;
+    ],
+    &quot;warnings&quot;: [
+      &quot;VRAM depends on kernels, fragmentation and workload; validate with a representative run.&quot;,
+      &quot;Runtime uses the supplied reference time (default: 20 minutes).&quot;
+    ],
+    &quot;workload&quot;: {
+      &quot;kind&quot;: &quot;llm_inference&quot;,
+      &quot;parameters_billion&quot;: 7.0,
+      &quot;quantization&quot;: &quot;int4&quot;,
+      &quot;context_length&quot;: 4096,
+      &quot;batch_size&quot;: 1,
+      &quot;layers&quot;: 32,
+      &quot;kv_heads&quot;: 8,
+      &quot;head_dimension&quot;: 128,
+      &quot;measured_peak_vram_gib&quot;: null,
+      &quot;reference_runtime_minutes&quot;: 10.0,
+      &quot;runtime_profile&quot;: null,
+      &quot;checkpoint_gb&quot;: 40.0,
+      &quot;image_gb&quot;: 5.0,
+      &quot;output_gb&quot;: 0.001
+    }
+  },
+  &quot;market&quot;: {
+    &quot;offers&quot;: [
+      {
+        &quot;offer&quot;: {
+          &quot;provider&quot;: &quot;mock&quot;,
+          &quot;offer_id&quot;: &quot;fast-4090&quot;,
+          &quot;gpu_name&quot;: &quot;RTX 4090&quot;,
+          &quot;vram_gib&quot;: 24.0,
+          &quot;gpu_count&quot;: 1,
+          &quot;region&quot;: &quot;eu-gb&quot;,
+          &quot;reliability&quot;: 0.99,
+          &quot;compliance&quot;: [],
+          &quot;hourly_rate_usd&quot;: &quot;1.60&quot;,
+          &quot;download_mbps&quot;: 2000.0,
+          &quot;upload_mbps&quot;: 1000.0,
+          &quot;startup_seconds&quot;: 30.0,
+          &quot;runtime_factor&quot;: 1.0,
+          &quot;billing_quantum_seconds&quot;: 1,
+          &quot;minimum_bill_seconds&quot;: 1,
+          &quot;ingress_usd_per_gb&quot;: &quot;0&quot;,
+          &quot;egress_usd_per_gb&quot;: &quot;0&quot;,
+          &quot;fixed_fee_usd&quot;: &quot;0&quot;,
+          &quot;termination_grace_seconds&quot;: 60,
+          &quot;supports_enforced_deadline&quot;: true,
+          &quot;bounded_billing&quot;: true,
+          &quot;simulation&quot;: true,
+          &quot;observed_at&quot;: &quot;2026-11-29T20:50:05.781429Z&quot;,
+          &quot;source_notes&quot;: [],
+          &quot;provider_scope&quot;: null
+        },
+        &quot;compute_seconds&quot;: 600.0,
+        &quot;cold_start_seconds&quot;: 210.0,
+        &quot;output_transfer_seconds&quot;: 0.008,
+        &quot;billable_seconds&quot;: 811,
+        &quot;compute_usd&quot;: &quot;0.360445&quot;,
+        &quot;transfer_usd&quot;: &quot;0.000000&quot;,
+        &quot;total_job_usd&quot;: &quot;0.360445&quot;,
+        &quot;warnings&quot;: [
+          &quot;Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.&quot;,
+          &quot;Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter.&quot;
+        ]
+      },
+      {
+        &quot;offer&quot;: {
+          &quot;provider&quot;: &quot;mock&quot;,
+          &quot;offer_id&quot;: &quot;a100-80&quot;,
+          &quot;gpu_name&quot;: &quot;A100&quot;,
+          &quot;vram_gib&quot;: 80.0,
+          &quot;gpu_count&quot;: 1,
+          &quot;region&quot;: &quot;eu-gb&quot;,
+          &quot;reliability&quot;: 0.99,
+          &quot;compliance&quot;: [],
+          &quot;hourly_rate_usd&quot;: &quot;2.80&quot;,
+          &quot;download_mbps&quot;: 2000.0,
+          &quot;upload_mbps&quot;: 1000.0,
+          &quot;startup_seconds&quot;: 30.0,
+          &quot;runtime_factor&quot;: 0.65,
+          &quot;billing_quantum_seconds&quot;: 1,
+          &quot;minimum_bill_seconds&quot;: 1,
+          &quot;ingress_usd_per_gb&quot;: &quot;0&quot;,
+          &quot;egress_usd_per_gb&quot;: &quot;0&quot;,
+          &quot;fixed_fee_usd&quot;: &quot;0&quot;,
+          &quot;termination_grace_seconds&quot;: 60,
+          &quot;supports_enforced_deadline&quot;: true,
+          &quot;bounded_billing&quot;: true,
+          &quot;simulation&quot;: true,
+          &quot;observed_at&quot;: &quot;2026-11-29T20:50:05.781429Z&quot;,
+          &quot;source_notes&quot;: [],
+          &quot;provider_scope&quot;: null
+        },
+        &quot;compute_seconds&quot;: 390.0,
+        &quot;cold_start_seconds&quot;: 210.0,
+        &quot;output_transfer_seconds&quot;: 0.008,
+        &quot;billable_seconds&quot;: 601,
+        &quot;compute_usd&quot;: &quot;0.467445&quot;,
+        &quot;transfer_usd&quot;: &quot;0.000000&quot;,
+        &quot;total_job_usd&quot;: &quot;0.467445&quot;,
+        &quot;warnings&quot;: [
+          &quot;Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.&quot;,
+          &quot;Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter.&quot;
+        ]
+      },
+      {
+        &quot;offer&quot;: {
+          &quot;provider&quot;: &quot;mock&quot;,
+          &quot;offer_id&quot;: &quot;slow-4090&quot;,
+          &quot;gpu_name&quot;: &quot;RTX 4090&quot;,
+          &quot;vram_gib&quot;: 24.0,
+          &quot;gpu_count&quot;: 1,
+          &quot;region&quot;: &quot;eu-gb&quot;,
+          &quot;reliability&quot;: 0.99,
+          &quot;compliance&quot;: [],
+          &quot;hourly_rate_usd&quot;: &quot;1.00&quot;,
+          &quot;download_mbps&quot;: 50.0,
+          &quot;upload_mbps&quot;: 1000.0,
+          &quot;startup_seconds&quot;: 30.0,
+          &quot;runtime_factor&quot;: 1.0,
+          &quot;billing_quantum_seconds&quot;: 1,
+          &quot;minimum_bill_seconds&quot;: 1,
+          &quot;ingress_usd_per_gb&quot;: &quot;0&quot;,
+          &quot;egress_usd_per_gb&quot;: &quot;0&quot;,
+          &quot;fixed_fee_usd&quot;: &quot;0&quot;,
+          &quot;termination_grace_seconds&quot;: 60,
+          &quot;supports_enforced_deadline&quot;: true,
+          &quot;bounded_billing&quot;: true,
+          &quot;simulation&quot;: true,
+          &quot;observed_at&quot;: &quot;2026-11-29T20:50:05.781429Z&quot;,
+          &quot;source_notes&quot;: [],
+          &quot;provider_scope&quot;: null
+        },
+        &quot;compute_seconds&quot;: 600.0,
+        &quot;cold_start_seconds&quot;: 7230.0,
+        &quot;output_transfer_seconds&quot;: 0.008,
+        &quot;billable_seconds&quot;: 7831,
+        &quot;compute_usd&quot;: &quot;2.175278&quot;,
+        &quot;transfer_usd&quot;: &quot;0.000000&quot;,
+        &quot;total_job_usd&quot;: &quot;2.175278&quot;,
+        &quot;warnings&quot;: [
+          &quot;Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.&quot;,
+          &quot;Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter.&quot;
+        ]
+      }
+    ],
+    &quot;unavailable_providers&quot;: [],
+    &quot;simulation&quot;: true
+  },
+  &quot;quote&quot;: {
+    &quot;quote_id&quot;: &quot;7110ea5732ba4e0cbc4b207e97616b4b&quot;,
+    &quot;cost&quot;: {
+      &quot;offer&quot;: {
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;offer_id&quot;: &quot;fast-4090&quot;,
+        &quot;gpu_name&quot;: &quot;RTX 4090&quot;,
+        &quot;vram_gib&quot;: 24.0,
+        &quot;gpu_count&quot;: 1,
+        &quot;region&quot;: &quot;eu-gb&quot;,
+        &quot;reliability&quot;: 0.99,
+        &quot;compliance&quot;: [],
+        &quot;hourly_rate_usd&quot;: &quot;1.60&quot;,
+        &quot;download_mbps&quot;: 2000.0,
+        &quot;upload_mbps&quot;: 1000.0,
+        &quot;startup_seconds&quot;: 30.0,
+        &quot;runtime_factor&quot;: 1.0,
+        &quot;billing_quantum_seconds&quot;: 1,
+        &quot;minimum_bill_seconds&quot;: 1,
+        &quot;ingress_usd_per_gb&quot;: &quot;0&quot;,
+        &quot;egress_usd_per_gb&quot;: &quot;0&quot;,
+        &quot;fixed_fee_usd&quot;: &quot;0&quot;,
+        &quot;termination_grace_seconds&quot;: 60,
+        &quot;supports_enforced_deadline&quot;: true,
+        &quot;bounded_billing&quot;: true,
+        &quot;simulation&quot;: true,
+        &quot;observed_at&quot;: &quot;2026-11-29T20:50:05.781929Z&quot;,
+        &quot;source_notes&quot;: [],
+        &quot;provider_scope&quot;: null
+      },
+      &quot;compute_seconds&quot;: 600.0,
+      &quot;cold_start_seconds&quot;: 210.0,
+      &quot;output_transfer_seconds&quot;: 0.008,
+      &quot;billable_seconds&quot;: 811,
+      &quot;compute_usd&quot;: &quot;0.360445&quot;,
+      &quot;transfer_usd&quot;: &quot;0.000000&quot;,
+      &quot;total_job_usd&quot;: &quot;0.360445&quot;,
+      &quot;warnings&quot;: [
+        &quot;Bandwidth/runtime estimates are not guarantees; all transfers are assumed uncached.&quot;,
+        &quot;Hourly rate must include all GPUs and disk; taxes must be bounded by the adapter.&quot;
+      ]
+    },
+    &quot;workload&quot;: {
+      &quot;kind&quot;: &quot;llm_inference&quot;,
+      &quot;parameters_billion&quot;: 7.0,
+      &quot;quantization&quot;: &quot;int4&quot;,
+      &quot;context_length&quot;: 4096,
+      &quot;batch_size&quot;: 1,
+      &quot;layers&quot;: 32,
+      &quot;kv_heads&quot;: 8,
+      &quot;head_dimension&quot;: 128,
+      &quot;measured_peak_vram_gib&quot;: null,
+      &quot;reference_runtime_minutes&quot;: 10.0,
+      &quot;runtime_profile&quot;: null,
+      &quot;checkpoint_gb&quot;: 40.0,
+      &quot;image_gb&quot;: 5.0,
+      &quot;output_gb&quot;: 0.001
+    },
+    &quot;ttl_minutes&quot;: 30,
+    &quot;max_spend_usd&quot;: &quot;2.00&quot;,
+    &quot;reserved_usd&quot;: &quot;0.826667&quot;,
+    &quot;expires_at&quot;: &quot;2026-11-29T20:55:05.781929Z&quot;,
+    &quot;approval_required&quot;: false
+  },
+  &quot;execution&quot;: {
+    &quot;lease_id&quot;: &quot;de46845ad16041948259f185859c302d&quot;,
+    &quot;exit_code&quot;: 0,
+    &quot;stdout&quot;: &quot;SIMULATION: no command executed; argv accepted by mock adapter.&quot;,
+    &quot;stderr&quot;: &quot;&quot;,
+    &quot;truncated&quot;: false,
+    &quot;simulation&quot;: true
+  },
+  &quot;artifact&quot;: {
+    &quot;lease_id&quot;: &quot;de46845ad16041948259f185859c302d&quot;,
+    &quot;bytes_transferred&quot;: 62,
+    &quot;sha256&quot;: &quot;7388793a7905e75b89a44f48d0b9982d2ddc01a36f3a382022701473fdfc3849&quot;,
+    &quot;simulation&quot;: true
+  },
+  &quot;rejected_budget&quot;: {
+    &quot;max_spend_usd&quot;: &quot;0.10&quot;,
+    &quot;error&quot;: &quot;Budget too small: full TTL reservation requires USD 0.826667&quot;,
+    &quot;creates&quot;: 0
+  },
+  &quot;retry_reused_lease&quot;: true,
+  &quot;reaper&quot;: {
+    &quot;terminated&quot;: [
+      &quot;a5c3c6f419ea408a8ce657fe509b7240&quot;
+    ],
+    &quot;unresolved&quot;: []
+  },
+  &quot;ledger&quot;: {
+    &quot;leases&quot;: [
+      {
+        &quot;lease_id&quot;: &quot;de46845ad16041948259f185859c302d&quot;,
+        &quot;quote_id&quot;: &quot;7110ea5732ba4e0cbc4b207e97616b4b&quot;,
+        &quot;idempotency_key&quot;: &quot;demo&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;provider_resource_id&quot;: &quot;mock-de46845ad16041948259f185859c302d&quot;,
+        &quot;state&quot;: &quot;terminated&quot;,
+        &quot;created_at&quot;: &quot;2026-11-29T20:50:05.788929Z&quot;,
+        &quot;deadline&quot;: &quot;2026-11-29T21:20:05.788929Z&quot;,
+        &quot;reserved_usd&quot;: &quot;0.826667&quot;,
+        &quot;max_spend_usd&quot;: &quot;2.00&quot;,
+        &quot;hourly_rate_usd&quot;: &quot;1.60&quot;,
+        &quot;simulation&quot;: true,
+        &quot;termination_reason&quot;: &quot;user_requested&quot;,
+        &quot;provider_scope&quot;: null
+      },
+      {
+        &quot;lease_id&quot;: &quot;a5c3c6f419ea408a8ce657fe509b7240&quot;,
+        &quot;quote_id&quot;: &quot;ffae166cf770425da9ec5b737d4f4072&quot;,
+        &quot;idempotency_key&quot;: &quot;ttl&quot;,
+        &quot;provider&quot;: &quot;mock&quot;,
+        &quot;provider_resource_id&quot;: &quot;mock-a5c3c6f419ea408a8ce657fe509b7240&quot;,
+        &quot;state&quot;: &quot;terminated&quot;,
+        &quot;created_at&quot;: &quot;2026-11-29T20:50:05.832430Z&quot;,
+        &quot;deadline&quot;: &quot;2026-11-29T21:20:05.832430Z&quot;,
+        &quot;reserved_usd&quot;: &quot;0.826667&quot;,
+        &quot;max_spend_usd&quot;: &quot;2.00&quot;,
+        &quot;hourly_rate_usd&quot;: &quot;1.60&quot;,
+        &quot;simulation&quot;: true,
+        &quot;termination_reason&quot;: &quot;ttl_or_recovery&quot;,
+        &quot;provider_scope&quot;: null
+      }
+    ],
+    &quot;total_committed_usd&quot;: &quot;1.653334&quot;,
+    &quot;commitment_limit_usd&quot;: &quot;10.00&quot;
+  },
+  &quot;actual_spend_usd&quot;: &quot;0.00&quot;
+}</pre>
+  </details>
+  <footer class="muted">Recorded from the real Python broker with simulated provider data.
+    Reproduce in the checkout with <code>uv run gpu-scout demo</code>.</footer>
+</main>
+</body>
+</html>

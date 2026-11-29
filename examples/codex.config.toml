@@ -1,0 +1,34 @@
+# Merge this server block into ~/.codex/config.toml; replace the repository path.
+# Export secrets in the parent shell or your secret manager, never in this file.
+[mcp_servers.gpu_scout]
+command = "uv"
+args = ["run", "--project", "/absolute/path/to/gpu-scout", "--frozen", "--no-dev", "gpu-scout-mcp"]
+env_vars = ["RUNPOD_API_KEY", "VAST_API_KEY", "OPENROUTER_API_KEY", "GPU_SCOUT_OPENROUTER_PUBLIC", "GPU_SCOUT_DOCKER_PROFILE"]
+startup_timeout_sec = 30
+tool_timeout_sec = 3900
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.gpu_scout.tools.estimate_resources]
+approval_mode = "approve"
+
+[mcp_servers.gpu_scout.tools.list_leases]
+approval_mode = "approve"
+
+# Keep paid actions, external data movement, command execution and deletion prompted.
+[mcp_servers.gpu_scout.tools.rent_gpu]
+approval_mode = "prompt"
+
+[mcp_servers.gpu_scout.tools.sync_artifacts]
+approval_mode = "prompt"
+
+[mcp_servers.gpu_scout.tools.run_remote_cmd]
+approval_mode = "prompt"
+
+[mcp_servers.gpu_scout.tools.render_blender_frame]
+approval_mode = "prompt"
+
+[mcp_servers.gpu_scout.tools.terminate_gpu]
+approval_mode = "prompt"
+
+[mcp_servers.gpu_scout.tools.reap_expired_leases]
+approval_mode = "prompt"

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GPU Scout · Offline judge demo</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; color: #eef7f5;
+          background: #101918; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(68rem, calc(100% - 2rem)); margin: auto; padding: 2.75rem 0 3rem; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: .95; letter-spacing: -.075em;
+       margin-bottom: .8rem; }
+  h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+  h3 { font-size: 1.03rem; margin-bottom: .3rem; }
+  p { margin-bottom: 1rem; }
+  .tagline { color: #b6cfca; font-size: 1.12rem; max-width: 46rem; }
+  .tag { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 700;
+         color: #95ebcb; margin-bottom: 1.15rem; }
+  .metrics, .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .metrics { margin: 1.45rem 0; }
+  .metric, .card, .market, details { border-radius: .75rem; border: 1px solid #36504b;
+                                   background: #172522; }
+  .metric, .card, .market { padding: 1rem; }
+  .metric strong { display: block; color: #a4f5d5; font-size: clamp(1.4rem, 4vw, 2rem); }
+  small, .muted { color: #afc8c2; }
+  .market { margin-bottom: .8rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; text-align: left; min-width: 32rem; }
+  th, td { padding: .53rem .5rem; border-bottom: 1px solid #36504b; }
+  tbody tr:first-child { background: #233a32; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th small { display: block; font-weight: 400; }
+  meter { width: min(7vw, 5rem); height: 1rem; margin-right: .25rem; vertical-align: middle; }
+  .card p { margin-bottom: 0; }
+  .code { font-family: ui-monospace, monospace; }
+  details { margin-top: .8rem; }
+  summary { cursor: pointer; padding: .75rem 1rem; font-weight: 650; }
+  summary:focus-visible { outline: 2px solid #a4f5d5; outline-offset: 2px; }
+  pre { margin: 0 1rem 1rem; padding: .85rem; overflow: auto; max-height: 24rem;
+        background: #101918; border-radius: .4rem; }
+  footer { margin-top: 1.1rem; }
+  @media (max-width: 660px) {
+    main { padding-top: 1.65rem; }
+    .cards { grid-template-columns: 1fr; }
+    .metrics { gap: .42rem; }
+    .metric { padding: .58rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="tag">Codex MCP broker · Recorded mock run</p>
+    <h1>GPU Scout</h1>
+    <p class="tagline">Find a GPU that fits the job, cap its cost, and recover the lease if it expires.</p>
+  </header>
+  <div class="metrics">
+    <div class="metric"><strong>$vram GiB</strong><small>Recommended VRAM</small></div>
+    <div class="metric"><strong>$estimate</strong><small>Lowest estimated job cost</small></div>
+    <div class="metric"><strong>$actual</strong><small>Actual spend in this run</small></div>
+  </div>
+  <section class="market" aria-labelledby="market">
+    <h2 id="market">Which GPU costs less for this job?</h2>
+    <p class="muted">7B INT4 model · 40 GB checkpoint · $runtime min reference compute</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">GPU</th><th scope="col">Per hour</th><th scope="col">Download</th>
+          <th scope="col">Cold start</th><th scope="col">Total job</th></tr></thead>
+        <tbody>$rows</tbody>
+      </table>
+    </div>
+  </section>
+  <div class="cards">
+    <section class="card">
+      <h3>Spend cap</h3>
+      <p>A $tiny_cap cap was rejected with $rejected_creates GPUs created. The $cap cap covered
+         the $reserve reservation for a $ttl-minute lease.</p>
+    </section>
+    <section class="card">
+      <h3>Execution and artifact</h3>
+      <p>$retry on retry. The mock job returned a $bytes-byte SHA-256 verified artifact.
+         The lease ended <strong>$state</strong>.</p>
+    </section>
+    <section class="card">
+      <h3>TTL recovery</h3>
+      <p>A fresh broker reopened the ledger with its test clock past the deadline.
+         The reaper terminated $reaped expired lease.</p>
+    </section>
+  </div>
+  <details>
+    <summary>Inspect the recorded run JSON</summary>
+    <pre>$evidence</pre>
+  </details>
+  <footer class="muted">Recorded from the real Python broker with simulated provider data.
+    Reproduce in the checkout with <code>uv run gpu-scout demo</code>.</footer>
+</main>
+</body>
+</html>
